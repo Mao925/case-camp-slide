@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIプロンプト使用方法 インフォグラフィック</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #020617; /* さらに深い背景色 */
+        }
+        .slide-container-wrapper {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .slide-container {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 0 100px rgba(79, 70, 229, 0.3); /* 紫がかったグロー */
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .slide-wrapper {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); /* スムーズなアニメーション */
+        }
+        .slide {
+            flex: 0 0 100%;
+            height: 100%;
+            width: 100%;
+            padding: 5% 7%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #f8fafc;
+        }
+        .nav-button {
+            position: absolute;
+            bottom: 4%;
+            transform: translateY(50%);
+            background-color: rgba(30, 41, 59, 0.5);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+        .nav-button:hover {
+            background-color: rgba(79, 70, 229, 0.8);
+            transform: translateY(50%) scale(1.1);
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.5);
+        }
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background-color: rgba(30, 41, 59, 0.5);
+            transform: translateY(50%) scale(1);
+            box-shadow: none;
+        }
+        #prev-btn { right: 9rem; }
+        #next-btn { right: 4rem; }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 640px) {
+            .slide { padding: 8% 5%; }
+            .nav-button { width: 3rem; height: 3rem; }
+            #prev-btn { right: 5.5rem; }
+            #next-btn { right: 1.5rem; }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 flex items-center justify-center min-h-screen p-4">
+
+    <div class="slide-container-wrapper">
+        <div class="slide-container">
+            <div class="slide-wrapper">
+                <!-- Slide 1: Title -->
+                <div class="slide">
+                    <div class="space-y-4">
+                        <div class="inline-block bg-indigo-500 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg shadow-indigo-500/50">Infographics</div>
+                        <h1 class="text-5xl md:text-8xl font-black tracking-tighter leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">AIプロンプト<br>使用方法</h1>
+                        <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">ビジネスの各フェーズで活用できる<br>効果的なAIプロンプトのテンプレート集</p>
+                    </div>
+                </div>
+
+                <!-- Slide 2: 問題選定 -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-indigo-400">問題選定</h2>
+                            <p class="text-4xl md:text-5xl font-bold">問題選定</p>
+                            <p class="text-slate-300 text-lg">市場の規模や成長性、ペインの深さから10段階で問題を評価する</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="info-card text-center"><i data-lucide="line-chart" class="w-12 h-12 mx-auto mb-3 text-indigo-400"></i><p class="font-semibold">市場の成長性</p></div>
+                            <div class="info-card text-center"><i data-lucide="ruler" class="w-12 h-12 mx-auto mb-3 text-indigo-400"></i><p class="font-semibold">市場の規模</p></div>
+                            <div class="info-card text-center"><i data-lucide="frown" class="w-12 h-12 mx-auto mb-3 text-indigo-400"></i><p class="font-semibold">ペインの深さ</p></div>
+                            <div class="info-card text-center"><i data-lucide="star" class="w-12 h-12 mx-auto mb-3 text-indigo-400"></i><p class="font-semibold">10段階評価</p></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: ペルソナ -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-teal-400">問題深掘り</h2>
+                            <p class="text-4xl md:text-5xl font-bold">ペルソナ</p>
+                            <p class="text-slate-300 text-lg">氏名、年齢、背景情報、インサイト、理想状態を含むペルソナを作成する</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-6 rounded-2xl text-left space-y-4 border border-slate-700 backdrop-blur-sm">
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="user-circle-2" class="w-16 h-16 text-teal-400"></i>
+                                <div>
+                                    <p class="font-bold text-2xl">田中 さくら</p>
+                                    <p class="text-slate-400">28歳 / マーケター</p>
+                                </div>
+                            </div>
+                            <p><strong class="text-teal-400 font-semibold">背景:</strong> 業務効率化ツールを探しているが、複雑なものは苦手。</p>
+                            <p><strong class="text-teal-400 font-semibold">インサイト:</strong> シンプルで直感的な操作性を最も重視している。</p>
+                            <p><strong class="text-teal-400 font-semibold">理想状態:</strong> ツール導入で生まれた時間で、新しい企画に挑戦したい。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: 課題評価 -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-sky-400">課題特定</h2>
+                            <p class="text-4xl md:text-5xl font-bold">課題評価</p>
+                            <p class="text-slate-300 text-lg">論理的な根拠に基づき、特定した課題が問題の根本原因となっているか、10段階で評価する</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-center space-y-5">
+                            <i data-lucide="search-code" class="w-28 h-28 text-sky-400"></i>
+                            <p class="text-xl font-semibold">根本原因の特定</p>
+                            <div class="w-full bg-slate-700 rounded-full h-5"><div class="bg-sky-400 h-5 rounded-full" style="width: 90%"></div></div>
+                            <p class="font-bold text-3xl">評価: 9/10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6: ソリューション評価 -->
+                <div class="slide">
+                     <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-amber-400">ソリューション考案</h2>
+                            <p class="text-4xl md:text-5xl font-bold">ソリューション評価</p>
+                            <p class="text-slate-300 text-lg">論理的な根拠に基づき、作成したソリューションが課題を解決するものになっているかを、10段階で評価する</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-center space-y-5">
+                            <i data-lucide="puzzle" class="w-28 h-28 text-amber-400"></i>
+                            <p class="text-xl font-semibold">課題解決度</p>
+                            <div class="w-full bg-slate-700 rounded-full h-5"><div class="bg-amber-400 h-5 rounded-full" style="width: 80%"></div></div>
+                            <p class="font-bold text-3xl">評価: 8/10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 7: 市場規模算出 -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-rose-400">市場規模</h2>
+                            <p class="text-4xl md:text-5xl font-bold">市場規模算出</p>
+                            <p class="text-slate-300 text-lg">具体的な計算式をもとに、TAM・SAM・SOMを算出します</p>
+                        </div>
+                        <div class="relative flex items-center justify-center h-72">
+                            <div class="absolute w-72 h-72 border-2 border-rose-400 rounded-full flex items-center justify-center opacity-50"><span class="font-bold text-lg -translate-y-36">TAM</span></div>
+                            <div class="absolute w-56 h-56 border-2 border-rose-400 border-dashed rounded-full flex items-center justify-center opacity-75"><span class="font-bold text-lg -translate-y-28">SAM</span></div>
+                            <div class="absolute w-40 h-40 bg-rose-500/30 rounded-full flex items-center justify-center border border-rose-400"><span class="font-bold text-lg text-rose-300">SOM</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 8: 初期・中長期戦略 -->
+                <div class="slide">
+                     <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-violet-400">成長戦略</h2>
+                            <p class="text-4xl md:text-5xl font-bold">初期・中長期戦略</p>
+                            <p class="text-slate-300 text-lg">具体的な成長戦略を、初期・中長期それぞれ3~5つずつ提案する</p>
+                        </div>
+                        <div class="text-left space-y-8">
+                            <div>
+                                <h3 class="font-bold text-xl text-violet-400 mb-4">初期戦略</h3>
+                                <ul class="space-y-3 text-slate-300 text-lg">
+                                    <li class="flex items-start"><i data-lucide="rocket" class="w-6 h-6 mr-3 mt-1 text-violet-400 flex-shrink-0"></i><span>SNSでのターゲット層への発信</span></li>
+                                    <li class="flex items-start"><i data-lucide="rocket" class="w-6 h-6 mr-3 mt-1 text-violet-400 flex-shrink-0"></i><span>インフルエンサーとの連携</span></li>
+                                    <li class="flex items-start"><i data-lucide="rocket" class="w-6 h-6 mr-3 mt-1 text-violet-400 flex-shrink-0"></i><span>限定的な無料プランの提供</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl text-violet-400 mb-4">中長期戦略</h3>
+                                <ul class="space-y-3 text-slate-300 text-lg">
+                                    <li class="flex items-start"><i data-lucide="gem" class="w-6 h-6 mr-3 mt-1 text-violet-400 flex-shrink-0"></i><span>パートナー企業とのアライアンス</span></li>
+                                    <li class="flex items-start"><i data-lucide="gem" class="w-6 h-6 mr-3 mt-1 text-violet-400 flex-shrink-0"></i><span>新機能の追加開発</span></li>
+                                    <li class="flex items-start"><i data-lucide="gem" class="w-6 h-6 mr-3 mt-1 text-violet-400 flex-shrink-0"></i><span>海外市場への展開</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 9: ポジショニングマップ -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-lime-400">競合分析</h2>
+                            <p class="text-4xl md:text-5xl font-bold">ポジショニングマップ</p>
+                            <p class="text-slate-300 text-lg">マトリクスの軸と座標、具体的な競合名を5つ出力し、ポジショニングマップを作成する</p>
+                        </div>
+                        <div class="relative w-full h-72 bg-slate-800/50 rounded-lg p-8 border border-slate-700">
+                            <div class="absolute top-1/2 left-4 right-4 h-px bg-slate-600"></div>
+                            <div class="absolute left-1/2 top-4 bottom-4 w-px bg-slate-600"></div>
+                            <span class="absolute top-0 left-1/2 -translate-x-1/2 -mt-2 text-sm text-slate-400 font-medium">高価格</span>
+                            <span class="absolute bottom-0 left-1/2 -translate-x-1/2 mb-[-0.5rem] text-sm text-slate-400 font-medium">低価格</span>
+                            <span class="absolute top-1/2 left-0 -translate-y-1/2 -ml-10 text-sm text-slate-400 font-medium">多機能</span>
+                            <span class="absolute top-1/2 right-0 -translate-y-1/2 mr-[-2.5rem] text-sm text-slate-400 font-medium">シンプル</span>
+                            <div class="absolute" style="top: 20%; left: 30%;"><div class="w-5 h-5 bg-lime-400 rounded-full transform transition hover:scale-125 ring-2 ring-lime-400 ring-offset-4 ring-offset-slate-800"></div><span class="absolute top-full left-1/2 -translate-x-1/2 mt-2 text-sm font-bold text-lime-300">自社</span></div>
+                            <div class="absolute" style="top: 70%; left: 80%;"><div class="w-4 h-4 bg-red-400 rounded-full transform transition hover:scale-125"></div><span class="absolute top-full left-1/2 -translate-x-1/2 mt-2 text-sm text-slate-300">競合A</span></div>
+                            <div class="absolute" style="top: 60%; left: 25%;"><div class="w-4 h-4 bg-blue-400 rounded-full transform transition hover:scale-125"></div><span class="absolute top-full left-1/2 -translate-x-1/2 mt-2 text-sm text-slate-300">競合B</span></div>
+                            <div class="absolute" style="top: 35%; left: 75%;"><div class="w-4 h-4 bg-yellow-400 rounded-full transform transition hover:scale-125"></div><span class="absolute top-full left-1/2 -translate-x-1/2 mt-2 text-sm text-slate-300">競合C</span></div>
+                            <div class="absolute" style="top: 80%; left: 50%;"><div class="w-4 h-4 bg-purple-400 rounded-full transform transition hover:scale-125"></div><span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-sm text-slate-300">競合D</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 10: 競合比較表 -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-cyan-400">競合分析</h2>
+                            <p class="text-4xl md:text-5xl font-bold">競合比較表</p>
+                            <p class="text-slate-300 text-lg">比較軸と具体的な競合名を3つずつ提案し、競合比較表を作成する</p>
+                        </div>
+                        <div class="w-full bg-slate-800/50 rounded-lg overflow-hidden border border-slate-700">
+                            <table class="w-full text-base text-center">
+                                <thead class="border-b-2 border-slate-600">
+                                    <tr>
+                                        <th class="p-4 text-left font-semibold">比較軸</th>
+                                        <th class="p-4 font-semibold">競合A</th>
+                                        <th class="p-4 font-semibold">競合B</th>
+                                        <th class="p-4 font-semibold">競合C</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-700">
+                                        <td class="p-4 font-semibold text-cyan-400 text-left">価格</td>
+                                        <td><span class="bg-red-500/20 text-red-300 px-3 py-1 rounded-full text-sm font-medium">高</span></td>
+                                        <td><span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm font-medium">中</span></td>
+                                        <td><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm font-medium">低</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-700">
+                                        <td class="p-4 font-semibold text-cyan-400 text-left">機能数</td>
+                                        <td><i data-lucide="check-circle" class="w-6 h-6 text-green-400 mx-auto"></i></td>
+                                        <td><i data-lucide="check-circle" class="w-6 h-6 text-green-400 mx-auto"></i></td>
+                                        <td><i data-lucide="x-circle" class="w-6 h-6 text-red-400 mx-auto"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-semibold text-cyan-400 text-left">サポート</td>
+                                        <td><i data-lucide="check-circle" class="w-6 h-6 text-green-400 mx-auto"></i></td>
+                                        <td><i data-lucide="minus-circle" class="w-6 h-6 text-yellow-400 mx-auto"></i></td>
+                                        <td><i data-lucide="x-circle" class="w-6 h-6 text-red-400 mx-auto"></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 11: MVP検証計画 -->
+                <div class="slide">
+                    <div class="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+                        <div class="text-left space-y-4">
+                            <h2 class="text-sm font-bold uppercase tracking-widest text-fuchsia-400">MVP検証</h2>
+                            <p class="text-4xl md:text-5xl font-bold">MVP検証計画</p>
+                            <p class="text-slate-300 text-lg">MVP検証計画の内容、期間、予算、計測する指標、成功基準を出力する</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-5 w-full">
+                            <div class="info-card text-left p-5"><p class="text-sm text-fuchsia-400 font-semibold mb-1">内容</p><p class="text-lg text-white">主要機能のみを搭載したβ版の提供</p></div>
+                            <div class="info-card text-left p-5"><p class="text-sm text-fuchsia-400 font-semibold mb-1">期間</p><p class="text-lg text-white">3ヶ月</p></div>
+                            <div class="info-card text-left p-5"><p class="text-sm text-fuchsia-400 font-semibold mb-1">予算</p><p class="text-lg text-white">100万円</p></div>
+                            <div class="info-card text-left p-5"><p class="text-sm text-fuchsia-400 font-semibold mb-1">指標</p><p class="text-lg text-white">アクティブユーザー数、継続率</p></div>
+                            <div class="info-card col-span-2 text-left p-5"><p class="text-sm text-fuchsia-400 font-semibold mb-1">成功基準</p><p class="text-lg text-white">3ヶ月後の継続率が30%以上</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 12: Thank You -->
+                <div class="slide">
+                    <div class="space-y-6 text-center">
+                        <h1 class="text-6xl md:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-slate-200 to-slate-500">Thank you</h1>
+                        <p class="text-slate-400 text-2xl md:text-3xl font-medium">for listening</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Navigation -->
+            <button id="prev-btn" class="nav-button">
+                <i data-lucide="arrow-left" class="w-6 h-6"></i>
+            </button>
+            <button id="next-btn" class="nav-button">
+                <i data-lucide="arrow-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const slideWrapper = document.querySelector('.slide-wrapper');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function updateSlidePosition() {
+            slideWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateNavButtons();
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlidePosition();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlidePosition();
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextBtn.click();
+            else if (e.key === 'ArrowLeft') prevBtn.click();
+        });
+
+        updateSlidePosition();
+    </script>
+</body>
+</html>
